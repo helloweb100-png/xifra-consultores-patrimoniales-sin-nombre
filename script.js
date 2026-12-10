@@ -218,8 +218,6 @@
   const prot = $('#proteccion'), track = $('#prot-track');
   const metodo = $('#metodo'), pasos = $$('.paso'), pasosCont = $('#pasos'), pasosLinea = $('#pasos-linea');
   const curva = $('#curva'), cvTrazo = $('#cv-trazo'), cvRect = $('#cv-rect'), pts = $$('.pt'), nodos = $$('.nodo');
-  const legalImg = $('#legal-img');
-  const inmCard = $('#inm-card'), inmImg = $('#inm-img');
   const gig = $('#gigante');
   const arriba = $('#arriba'), arribaR = $('#arriba-r');
 
@@ -293,15 +291,6 @@
       });
       c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
     });
-    const cm = $('#casa-mini');
-    if (cm) {
-      cm.addEventListener('pointermove', e => {
-        const r = cm.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        cm.style.setProperty('--ty', (x * 14).toFixed(1) + 'deg'); cm.style.setProperty('--tx', (-y * 14).toFixed(1) + 'deg');
-      });
-      cm.addEventListener('pointerleave', () => { cm.style.setProperty('--ty', '0deg'); cm.style.setProperty('--tx', '0deg'); });
-    }
   }
 
   /* ===== Orbe: inclinación con el puntero, halo del cursor, botones magnéticos ===== */
@@ -382,8 +371,11 @@
         if (r.bottom > -100 && r.top < vh() + 100) {
           const p = suave('prot', clamp(-r.top / Math.max(1, r.height - vh())), .1);
           track.style.transform = `translate3d(${(-p * hLen).toFixed(1)}px,0,0)`;
-          const idx = Math.round(p * 4) + 1;
-          if (protCont) protCont.textContent = String(idx).padStart(2, '0') + ' / 05';
+          const total = cards.length;
+          // Tarjeta actual = la última cuyo borde izquierdo ya pasó el 45 % de la pantalla
+          const corte = vw() * .45, desp = p * hLen;
+          const idx = Math.max(1, cards.reduce((n, c) => n + (c.offsetLeft - desp < corte ? 1 : 0), 0));
+          if (protCont) protCont.textContent = String(idx).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
           if (protBarra) protBarra.style.transform = `scaleX(${p.toFixed(3)})`;
         }
       } else if (prot && !desk.matches) {
@@ -425,22 +417,6 @@
           });
         }
       }
-      // Legal: parallax de imagen
-      if (legalImg) {
-        const r = legalImg.parentElement.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < vh()) {
-          const p = clamp((vh() - r.top) / (vh() + r.height));
-          legalImg.style.setProperty('--py', (-(14 + (1 - p) * 8) + (p - .5) * -10).toFixed(1) + '%');
-        }
-      }
-      // Inmuebles: zoom-out
-      if (inmCard && inmImg) {
-        const r = inmCard.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < vh()) {
-          const p = clamp((vh() - r.top) / (vh() * .9));
-          inmImg.style.setProperty('--z', lerp(1.25, 1, ease(p)).toFixed(3));
-        }
-      }
       // Footer: relleno de "XIFRA"
       if (gig) {
         const r = gig.getBoundingClientRect();
@@ -453,22 +429,73 @@
   // El relleno inicial del pie queda lleno si no hay JS; con JS arranca vacío hasta que se scrollee
   if (gig && !reduce) gig.style.setProperty('--f', '0%');
 
-  /* ===== Acordeón legal ===== */
-  $$('.acor__b').forEach(b => b.addEventListener('click', () => {
-    const it = b.parentElement, abre = !it.classList.contains('abierto');
-    $$('.acor__it').forEach(o => { o.classList.remove('abierto'); $('.acor__b', o).setAttribute('aria-expanded', 'false'); });
-    if (abre) { it.classList.add('abierto'); b.setAttribute('aria-expanded', 'true'); }
+  /* ===== Submenú de Seguros (escritorio): se abre con hover/teclado y con el botón de flecha ===== */
+  const grupoNav = $('#nav-seguros');
+  if (grupoNav) {
+    const caret = $('.nav__caret', grupoNav);
+    const cerrarNav = () => { grupoNav.classList.remove('abierto'); caret.setAttribute('aria-expanded', 'false'); };
+    caret.addEventListener('click', e => {
+      e.stopPropagation();
+      const abre = !grupoNav.classList.contains('abierto');
+      grupoNav.classList.toggle('abierto', abre);
+      caret.setAttribute('aria-expanded', String(abre));
+    });
+    document.addEventListener('click', e => { if (!grupoNav.contains(e.target)) cerrarNav(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarNav(); if (grupoNav.contains(document.activeElement)) caret.focus(); } });
+    // Al elegir algo, el submenú se cierra aunque el cursor siga encima; vuelve a abrirse al salir y entrar o al navegar con Tab
+    $$('a', grupoNav).forEach(a => a.addEventListener('click', () => { cerrarNav(); grupoNav.classList.add('cerrando'); }));
+    grupoNav.addEventListener('mouseleave', () => grupoNav.classList.remove('cerrando'));
+    grupoNav.addEventListener('focusin', () => grupoNav.classList.remove('cerrando'));
+  }
+
+  /* ===== Submenú de Seguros (menú móvil) ===== */
+  const menuSeg = $('#menu-seg'), menuSub = $('#menu-sub');
+  if (menuSeg && menuSub) {
+    menuSeg.addEventListener('click', () => {
+      const abre = menuSeg.getAttribute('aria-expanded') !== 'true';
+      menuSeg.setAttribute('aria-expanded', String(abre));
+      menuSub.classList.toggle('abierto', abre);
+    });
+  }
+
+  /* ===== Ir a la tarjeta de un seguro (Protección, Ahorro, Retiro...) =====
+     En escritorio las tarjetas van en una galería horizontal movida por el scroll vertical,
+     así que el salto se calcula con la posición de la tarjeta dentro de esa galería. */
+  function irATarjeta(card) {
+    if (!prot || !card) return;
+    const suaveOAuto = reduce ? 'auto' : 'smooth';
+    const topProt = prot.getBoundingClientRect().top + window.scrollY;
+    let y;
+    if (hOn) {
+      const izq = card.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft || '0');
+      y = topProt + clamp(izq, 0, hLen);
+    } else if (desk.matches) {
+      // Escritorio con movimiento reducido: la galería se desplaza sola en horizontal
+      const stage = $('.prot__stage');
+      if (stage) stage.scrollTo({ left: Math.max(0, card.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft || '0')), behavior: 'auto' });
+      y = topProt;
+    } else {
+      // Tarjetas apiladas (celular/tableta): posición natural de la tarjeta, sin el desplazamiento "sticky"
+      const intro = $('.prot__intro');
+      const i = cards.indexOf(card);
+      let acum = intro.getBoundingClientRect().top + window.scrollY + intro.offsetHeight + parseFloat(getComputedStyle(intro).marginBottom || '0');
+      for (let j = 0; j < i; j++) acum += cards[j].offsetHeight + parseFloat(getComputedStyle(cards[j]).marginBottom || '0');
+      y = acum - (84 + 14 * i);
+    }
+    window.scrollTo({ top: Math.max(0, y), behavior: suaveOAuto });
+  }
+  $$('a[href^="#seg-"]').forEach(a => a.addEventListener('click', e => {
+    const card = document.getElementById(a.getAttribute('href').slice(1));
+    if (!card || !card.classList.contains('card')) return;
+    e.preventDefault();
+    if (html.classList.contains('menu-abierto')) { toggleMenu(false); setTimeout(() => irATarjeta(card), 80); }
+    else irATarjeta(card);
   }));
 
-  /* ===== Hotspots ===== */
-  const hs = $$('.hs');
-  hs.forEach(h => h.addEventListener('click', e => {
-    e.stopPropagation();
-    const on = !h.classList.contains('abierto');
-    hs.forEach(o => { o.classList.remove('abierto'); o.setAttribute('aria-expanded', 'false'); });
-    if (on) { h.classList.add('abierto'); h.setAttribute('aria-expanded', 'true'); }
-  }));
-  document.addEventListener('click', () => hs.forEach(o => { o.classList.remove('abierto'); o.setAttribute('aria-expanded', 'false'); }));
+  /* ===== Enlaces directos a WhatsApp con mensaje propio (data-wa) ===== */
+  if (WHATSAPP_NUMBER) {
+    $$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+  }
 
   /* ===== Intereses precargados desde las tarjetas ===== */
   $$('[data-interes]').forEach(a => a.addEventListener('click', () => {

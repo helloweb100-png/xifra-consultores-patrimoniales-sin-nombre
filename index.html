@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Xifra Consultores Patrimoniales | Seguros de vida, ahorro y retiro para tu familia</title>
-<meta name="description" content="Consultoría patrimonial para familias mexicanas: seguros de vida, ahorro universitario, retiro, gastos médicos mayores, orientación legal e inmuebles. Habla con Enrique Ortega.">
+<meta name="description" content="Agencia de seguros multiramo y multimarca para familias mexicanas: seguros de vida, ahorro, retiro, inversiones, gastos médicos mayores, seguro de grupo, hogar y auto. Habla con Enrique Ortega.">
 <meta name="theme-color" content="#1F5C36">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Xifra Consultores Patrimoniales">
 <meta property="og:title" content="Xifra Consultores Patrimoniales | Protege lo que tienes. Crea el legado que sueñas.">
-<meta property="og:description" content="Seguros de vida, ahorro universitario, retiro y gastos médicos mayores, con la mirada legal de un Licenciado en Derecho.">
+<meta property="og:description" content="Agencia de seguros multiramo y multimarca: vida, ahorro, retiro, inversiones, gastos médicos mayores, grupo, hogar y auto.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=70">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Xifra Consultores Patrimoniales">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "InsuranceAgency",
   "name": "Xifra Consultores Patrimoniales",
-  "description": "Consultoría patrimonial para familias mexicanas: seguros de vida, ahorro para la universidad, ahorro para la mujer, retiro y gastos médicos mayores.",
+  "description": "Agencia de seguros multiramo y multimarca para familias mexicanas: seguros de vida, ahorro para la universidad, ahorro para la mujer, retiro, inversiones, gastos médicos mayores, seguro de grupo, hogar y auto.",
   "telephone": "+52 951 209 0708",
   "foundingDate": "2023",
   "founder": { "@type": "Person", "name": "Enrique Ortega Velasco", "jobTitle": "Agente de seguros" }
@@ -89,28 +89,53 @@
       <span class="marca__txt"><strong>XIFRA</strong><small>CONSULTORES</small></span>
     </a>
     <nav class="nav" aria-label="Principal">
-      <a href="#proteccion">Protección</a>
-      <a href="#metodo">Método</a>
-      <a href="#legal">Legal</a>
-      <a href="#inmuebles">Inmuebles</a>
-      <a href="#enrique">Enrique</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#inicio">Inicio</a>
+      <a href="#quienes-somos">¿Quiénes somos?</a>
+      <div class="nav__grupo" id="nav-seguros">
+        <a href="#proteccion">Seguros</a>
+        <button class="nav__caret" type="button" aria-expanded="false" aria-controls="nav-sub" aria-label="Ver los tipos de seguro"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8l4-3.800" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav__sub" id="nav-sub">
+          <div class="nav__sub-in">
+            <a href="#seg-proteccion">Protección</a>
+            <a href="#seg-ahorro">Ahorro</a>
+            <a href="#seg-retiro">Retiro</a>
+            <a href="#seg-inversiones">Inversiones</a>
+            <a href="#seg-gmm" aria-label="GMM, gastos médicos mayores">GMM</a>
+            <a href="#seg-grupo">Seguro de Grupo</a>
+            <a href="#seg-hogar">Hogar</a>
+            <a href="#seg-auto">Auto</a>
+          </div>
+        </div>
+      </div>
+      <a href="#equipo">Únete a nuestro equipo<span class="nav__x"> de trabajo</span></a>
     </nav>
-    <a class="btn btn--verde btn--sm header__cta" href="#contacto"><span>Quiero mi plan</span></a>
+    <a class="btn btn--verde btn--sm header__cta" href="#contacto"><span>Contáctanos</span></a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
   </div>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
   <nav aria-label="Menú móvil">
-    <a href="#proteccion" style="--i:0">Protección</a>
-    <a href="#metodo" style="--i:1">Método</a>
-    <a href="#legal" style="--i:2">Legal</a>
-    <a href="#inmuebles" style="--i:3">Inmuebles</a>
-    <a href="#enrique" style="--i:4">Enrique</a>
-    <a href="#preguntas" style="--i:5">Preguntas</a>
+    <a href="#inicio" style="--i:0">Inicio</a>
+    <a href="#quienes-somos" style="--i:1">¿Quiénes somos?</a>
+    <div class="menu__grupo" style="--i:2">
+      <button class="menu__seg" id="menu-seg" type="button" aria-expanded="false" aria-controls="menu-sub"><span>Seguros</span><i aria-hidden="true"></i></button>
+      <div class="menu__sub" id="menu-sub">
+        <div class="menu__sub-in">
+          <a href="#seg-proteccion">Protección</a>
+          <a href="#seg-ahorro">Ahorro</a>
+          <a href="#seg-retiro">Retiro</a>
+          <a href="#seg-inversiones">Inversiones</a>
+          <a href="#seg-gmm" aria-label="GMM, gastos médicos mayores">GMM</a>
+          <a href="#seg-grupo">Seguro de Grupo</a>
+          <a href="#seg-hogar">Hogar</a>
+          <a href="#seg-auto">Auto</a>
+        </div>
+      </div>
+    </div>
+    <a href="#equipo" style="--i:3">Únete a nuestro equipo de trabajo</a>
   </nav>
-  <a class="btn btn--cobre menu__cta" href="#contacto" style="--i:6"><span>Quiero mi plan</span></a>
+  <a class="btn btn--cobre menu__cta" href="#contacto" style="--i:4"><span>Contáctanos</span></a>
 </div>
 
 <main id="contenido">
@@ -164,8 +189,8 @@
 <section class="cinta" aria-label="Servicios y aseguradoras">
   <div class="cinta__fila">
     <div class="cinta__pista">
-      <span>Seguros de vida</span><svg><use href="#hoja"/></svg><span>Ahorro universitario</span><svg><use href="#hoja"/></svg><span>Ahorro para la mujer</span><svg><use href="#hoja"/></svg><span>Ahorro para el retiro</span><svg><use href="#hoja"/></svg><span>Gastos médicos mayores</span><svg><use href="#hoja"/></svg><span>Orden legal</span><svg><use href="#hoja"/></svg><span>Bienes raíces</span><svg><use href="#hoja"/></svg>
-      <span aria-hidden="true">Seguros de vida</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Ahorro universitario</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Ahorro para la mujer</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Ahorro para el retiro</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Gastos médicos mayores</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Orden legal</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Bienes raíces</span><svg aria-hidden="true"><use href="#hoja"/></svg>
+      <span>Seguros de vida</span><svg><use href="#hoja"/></svg><span>Ahorro universitario</span><svg><use href="#hoja"/></svg><span>Ahorro para la mujer</span><svg><use href="#hoja"/></svg><span>Ahorro para el retiro</span><svg><use href="#hoja"/></svg><span>Inversiones</span><svg><use href="#hoja"/></svg><span>Gastos médicos mayores</span><svg><use href="#hoja"/></svg><span>Seguro de grupo</span><svg><use href="#hoja"/></svg><span>Seguro de hogar</span><svg><use href="#hoja"/></svg><span>Seguro de auto</span><svg><use href="#hoja"/></svg>
+      <span aria-hidden="true">Seguros de vida</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Ahorro universitario</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Ahorro para la mujer</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Ahorro para el retiro</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Inversiones</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Gastos médicos mayores</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Seguro de grupo</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Seguro de hogar</span><svg aria-hidden="true"><use href="#hoja"/></svg><span aria-hidden="true">Seguro de auto</span><svg aria-hidden="true"><use href="#hoja"/></svg>
     </div>
   </div>
   <div class="cinta__fila cinta__fila--inv">
@@ -214,17 +239,45 @@
   </div>
 </section>
 
-<!-- 8.5 PROTECCIÓN -->
+<!-- ¿QUIÉNES SOMOS? -->
+<section class="enr" id="quienes-somos" aria-labelledby="t-enr">
+  <div class="container enr__grid">
+    <!-- Reemplazar por retrato profesional de Enrique cuando el cliente lo entregue -->
+    <div class="arco reveal" aria-hidden="true">
+      <div class="arco__emb"><div class="emb"></div></div>
+      <span class="arco__ini">EO</span>
+    </div>
+    <div class="enr__txt">
+      <p class="eyebrow reveal">¿Quiénes somos?</p>
+      <h2 class="h2 reveal" id="t-enr">Enrique Ortega Velasco</h2>
+      <p class="enr__cargo reveal">Licenciado en Derecho y Licenciado en Administración</p>
+      <p class="lead reveal">Xifra Consultores Patrimoniales es una agencia de seguros multiramo y multimarca. Enrique es agente de seguros con cédula otorgada por la Comisión Nacional de Seguros y Fianzas, y ayuda a las familias mexicanas a proteger lo que ya tienen o a crear un legado para sus seres queridos.</p>
+      <div class="tl reveal" aria-label="Trayectoria">
+        <span class="tl__linea" aria-hidden="true"><i class="trazo"></i></span>
+        <div class="tl__it"><strong class="cont" data-to="2008">2008</strong><p>Obtiene su cédula de agente de seguros (CNSF)</p></div>
+        <div class="tl__it tl__it--fin"><strong class="cont" data-to="2023">2023</strong><p>Funda Xifra Consultores Patrimoniales</p></div>
+      </div>
+      <ul class="chips-info reveal">
+        <li>Agencia multiramo y multimarca</li>
+        <li>Intermediario de varias aseguradoras</li>
+        <li>Principalmente Seguros Monterrey New York Life</li>
+      </ul>
+      <div class="reveal"><a class="btn btn--verde" href="#contacto"><span>Quiero platicar con Enrique</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8.5 SEGUROS -->
 <section class="prot" id="proteccion" aria-labelledby="t-prot">
   <div class="prot__stage">
     <div class="prot__track" id="prot-track">
       <div class="prot__intro">
-        <p class="eyebrow">Seguros y ahorro</p>
-        <h2 class="h2" id="t-prot">Cinco formas de <em>cuidar a los tuyos</em></h2>
+        <p class="eyebrow">Nuestros seguros</p>
+        <h2 class="h2" id="t-prot">Seguros para <em>cuidar a los tuyos</em></h2>
         <p class="lead">Elige por dónde empezar. Cada plan se diseña con tu familia, no con un catálogo.</p>
       </div>
 
-      <article class="card" style="--n:0">
+      <article class="card" id="seg-proteccion" style="--n:0">
         <div class="card__media"><img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=1200&q=70" alt="Padre sonriente cargando a sus dos hijos pequeños en un jardín" style="object-position:50% 30%" width="1200" height="800" loading="lazy" decoding="async"><span class="card__num" aria-hidden="true">01</span></div>
         <div class="card__body">
           <h3>Seguro de vida</h3>
@@ -234,7 +287,7 @@
         </div>
       </article>
 
-      <article class="card" style="--n:1">
+      <article class="card" id="seg-ahorro" style="--n:1">
         <div class="card__media"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=70" alt="Niña riendo con pintura en la cara, imagen del futuro y la educación de los hijos" style="object-position:50% 28%" width="900" height="1350" loading="lazy" decoding="async"><span class="card__num" aria-hidden="true">02</span></div>
         <div class="card__body">
           <h3>Ahorro para la universidad</h3>
@@ -257,7 +310,7 @@
         </div>
       </article>
 
-      <article class="card" style="--n:3">
+      <article class="card" id="seg-retiro" style="--n:3">
         <div class="card__media vis vis--sol" aria-hidden="true">
           <div class="sol__rayos"></div>
           <div class="sol__anillo"></div><div class="sol__anillo sol__anillo--2"></div>
@@ -273,16 +326,92 @@
         </div>
       </article>
 
-      <article class="card" style="--n:4">
+      <article class="card" id="seg-inversiones" style="--n:4">
+        <div class="card__media vis vis--barras" aria-hidden="true">
+          <div class="barras"><i style="--h:32%;--d:0"></i><i style="--h:46%;--d:1"></i><i style="--h:40%;--d:2"></i><i style="--h:62%;--d:3"></i><i style="--h:54%;--d:4"></i><i style="--h:80%;--d:5"></i><i style="--h:92%;--d:6"></i></div>
+          <span class="card__num">05</span>
+        </div>
+        <div class="card__body">
+          <h3>Inversiones</h3>
+          <p class="card__lema">Que tu patrimonio también trabaje por ti.</p>
+          <p>Alternativas para que tu dinero avance con un objetivo claro, a tu ritmo y de acuerdo con tu perfil.</p>
+          <a class="btn btn--verde btn--sm" href="#contacto" data-interes="Inversiones"><span>Quiero conocer mis opciones</span></a>
+        </div>
+      </article>
+
+      <article class="card" id="seg-gmm" style="--n:5">
         <div class="card__media vis vis--pulso" aria-hidden="true">
           <svg viewBox="0 0 300 120" preserveAspectRatio="none"><path class="pulso__base" d="M0 60 L70 60 L88 60 L104 18 L124 104 L144 38 L158 60 L300 60" fill="none" stroke="rgba(221,180,138,.18)" stroke-width="2.5"/><path class="pulso__linea" pathLength="1" d="M0 60 L70 60 L88 60 L104 18 L124 104 L144 38 L158 60 L300 60" fill="none" stroke="#DDB48A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="card__num">05</span>
+          <span class="card__num">06</span>
         </div>
         <div class="card__body">
           <h3>Gastos médicos mayores</h3>
           <p class="card__lema">Cuando la salud se complica, tu patrimonio no tiene que hacerlo.</p>
           <p>Cobertura para imprevistos médicos de alto costo, para decidir por lo mejor sin pensar en el costo.</p>
           <a class="btn btn--verde btn--sm" href="#contacto" data-interes="Gastos médicos"><span>Quiero estar cubierto</span></a>
+        </div>
+      </article>
+
+      <article class="card" id="seg-grupo" style="--n:6">
+        <div class="card__media vis vis--grupo" aria-hidden="true">
+          <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice">
+            <g class="grupo__red" fill="none" stroke="rgba(221,180,138,.55)" stroke-width="1.3">
+              <path d="M150 90 L245 90 M150 90 L197.5 140.200 M150 90 L102.500 140.200 M150 90 L55 90 M150 90 L102.500 39.800 M150 90 L197.500 39.800"/>
+              <path class="grupo__anillo" d="M245 90 L197.500 140.200 L102.500 140.200 L55 90 L102.500 39.800 L197.500 39.800 Z"/>
+            </g>
+            <g class="grupo__per">
+              <g transform="translate(245 90)"><circle r="13" fill="#8DB59A"/><circle cy="-3.500" r="3.800" fill="#0C2A1A"/><path d="M-6.500 7.500a6.500 5.500 0 0 1 13 0Z" fill="#0C2A1A"/></g>
+              <g transform="translate(197.500 140.200)"><circle r="13" fill="#8DB59A"/><circle cy="-3.500" r="3.800" fill="#0C2A1A"/><path d="M-6.500 7.500a6.500 5.500 0 0 1 13 0Z" fill="#0C2A1A"/></g>
+              <g transform="translate(102.500 140.200)"><circle r="13" fill="#8DB59A"/><circle cy="-3.500" r="3.800" fill="#0C2A1A"/><path d="M-6.500 7.500a6.500 5.500 0 0 1 13 0Z" fill="#0C2A1A"/></g>
+              <g transform="translate(55 90)"><circle r="13" fill="#8DB59A"/><circle cy="-3.500" r="3.800" fill="#0C2A1A"/><path d="M-6.500 7.500a6.500 5.500 0 0 1 13 0Z" fill="#0C2A1A"/></g>
+              <g transform="translate(102.500 39.800)"><circle r="13" fill="#8DB59A"/><circle cy="-3.500" r="3.800" fill="#0C2A1A"/><path d="M-6.500 7.500a6.500 5.500 0 0 1 13 0Z" fill="#0C2A1A"/></g>
+              <g transform="translate(197.500 39.800)"><circle r="13" fill="#8DB59A"/><circle cy="-3.500" r="3.800" fill="#0C2A1A"/><path d="M-6.500 7.500a6.500 5.500 0 0 1 13 0Z" fill="#0C2A1A"/></g>
+            </g>
+            <circle class="grupo__pulso" cx="150" cy="90" r="26" fill="none" stroke="#DDB48A" stroke-width="1.500"/>
+            <circle cx="150" cy="90" r="25" fill="#DDB48A"/>
+            <use href="#hoja" x="136" y="76" width="28" height="28" style="color:#0C2A1A"/>
+          </svg>
+          <span class="card__num">07</span>
+        </div>
+        <div class="card__body">
+          <h3>Seguro de grupo</h3>
+          <p class="card__lema">Cuida a tu equipo y a sus familias.</p>
+          <p>Un seguro colectivo para que las personas que trabajan contigo cuenten con respaldo, con un solo plan para todos.</p>
+          <a class="btn btn--verde btn--sm" href="#contacto" data-interes="Seguro de grupo"><span>Quiero cotizar para mi equipo</span></a>
+        </div>
+      </article>
+
+      <article class="card" id="seg-hogar" style="--n:7">
+        <div class="card__media"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=70" alt="Casa moderna iluminada al anochecer con jardín" style="object-position:50% 55%" width="1200" height="800" loading="lazy" decoding="async"><span class="card__num" aria-hidden="true">08</span></div>
+        <div class="card__body">
+          <h3>Seguro de hogar</h3>
+          <p class="card__lema">Tu casa es tu refugio. Cuídala.</p>
+          <p>Respaldo para tu vivienda y tus pertenencias frente a imprevistos, para que un mal momento no ponga en riesgo lo que has construido.</p>
+          <a class="btn btn--verde btn--sm" href="#contacto" data-interes="Hogar"><span>Quiero proteger mi hogar</span></a>
+        </div>
+      </article>
+
+      <article class="card" id="seg-auto" style="--n:8">
+        <div class="card__media vis vis--auto" aria-hidden="true">
+          <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice">
+            <line class="auto__via" x1="-20" y1="156" x2="320" y2="156" stroke="rgba(221,180,138,.65)" stroke-width="2" stroke-dasharray="16 14"/>
+            <line x1="0" y1="140" x2="300" y2="140" stroke="rgba(221,180,138,.3)" stroke-width="1"/>
+            <g class="auto__veloc" stroke="rgba(221,180,138,.5)" stroke-width="2" stroke-linecap="round"><path d="M24 92h30M10 106h40M30 120h26"/></g>
+            <g class="auto__coche" fill="none" stroke="#DDB48A" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M62 120V104Q62 98 70 96L98 90 116 70Q119 66 125 66H175Q181 66 184 70L202 90 230 96Q238 98 238 104V120Z" fill="rgba(221,180,138,.14)"/>
+              <path d="M124 71 108 88H146V71ZM152 71V88H196L180 71Z" fill="rgba(251,249,244,.12)"/>
+              <circle cx="100" cy="120" r="15" fill="#0C2A1A"/><circle cx="100" cy="120" r="5" fill="#DDB48A" stroke="none"/>
+              <circle cx="200" cy="120" r="15" fill="#0C2A1A"/><circle cx="200" cy="120" r="5" fill="#DDB48A" stroke="none"/>
+              <circle cx="233" cy="103" r="3.200" fill="#F2E4D3" stroke="none"/>
+            </g>
+          </svg>
+          <span class="card__num">09</span>
+        </div>
+        <div class="card__body">
+          <h3>Seguro de auto</h3>
+          <p class="card__lema">Maneja tranquilo, vas respaldado.</p>
+          <p>Cobertura para tu vehículo y tu responsabilidad en el camino, para que un imprevisto no se convierta en un problema mayor.</p>
+          <a class="btn btn--verde btn--sm" href="#contacto" data-interes="Auto"><span>Quiero asegurar mi auto</span></a>
         </div>
       </article>
 
@@ -297,7 +426,7 @@
     </div>
 
     <div class="prot__hud" aria-hidden="true">
-      <span class="prot__cont" id="prot-cont">01 / 05</span>
+      <span class="prot__cont" id="prot-cont">01 / 09</span>
       <span class="prot__barra"><i id="prot-barra"></i></span>
     </div>
   </div>
@@ -368,87 +497,6 @@
   </div>
 </section>
 
-<!-- 8.8 LEGAL -->
-<section class="legal" id="legal" aria-labelledby="t-legal">
-  <div class="hojas-deco hojas-deco--izq hojas-deco--suave" aria-hidden="true"></div>
-  <div class="container legal__grid">
-    <div class="legal__img reveal">
-      <div class="legal__marco">
-        <img id="legal-img" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=70" alt="Mano firmando un documento con pluma sobre el escritorio" style="object-position:30% 50%" width="1200" height="800" loading="lazy" decoding="async">
-      </div>
-      <div class="sello" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><defs><path id="sello-c" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><circle cx="100" cy="100" r="98" fill="#FBF9F4"/><circle cx="100" cy="100" r="62" fill="none" stroke="#B98557" stroke-width="1"/><text class="sello__t"><textPath href="#sello-c">ORDEN JURÍDICO · TRANQUILIDAD · ORDEN JURÍDICO · TRANQUILIDAD ·</textPath></text></svg>
-        <div class="emb sello__emb"></div>
-      </div>
-    </div>
-    <div class="legal__txt">
-      <p class="eyebrow reveal">Perspectiva legal</p>
-      <h2 class="h2 reveal" id="t-legal">Un buen plan también <em>se firma bien</em>.</h2>
-      <p class="lead reveal">Enrique es Licenciado en Derecho: cuida que tu protección tenga sentido jurídico, desde quién la recibe hasta cómo queda documentada.</p>
-      <div class="acor reveal" id="acor">
-        <div class="acor__it abierto"><button type="button" class="acor__b" aria-expanded="true" aria-controls="ac1" id="b-ac1"><span>Beneficiarios claros</span><i aria-hidden="true"></i></button><div class="acor__p" id="ac1" role="region" aria-labelledby="b-ac1"><div><p>Que el apoyo llegue a quien debe, sin tropiezos.</p></div></div></div>
-        <div class="acor__it"><button type="button" class="acor__b" aria-expanded="false" aria-controls="ac2" id="b-ac2"><span>Sucesión y herencia, con orientación</span><i aria-hidden="true"></i></button><div class="acor__p" id="ac2" role="region" aria-labelledby="b-ac2"><div><p>Entender cómo se relaciona tu patrimonio con tu familia.</p></div></div></div>
-        <div class="acor__it"><button type="button" class="acor__b" aria-expanded="false" aria-controls="ac3" id="b-ac3"><span>Pólizas y contratos revisados</span><i aria-hidden="true"></i></button><div class="acor__p" id="ac3" role="region" aria-labelledby="b-ac3"><div><p>Saber qué firmas y qué cubre.</p></div></div></div>
-        <div class="acor__it"><button type="button" class="acor__b" aria-expanded="false" aria-controls="ac4" id="b-ac4"><span>Documentos en orden</span><i aria-hidden="true"></i></button><div class="acor__p" id="ac4" role="region" aria-labelledby="b-ac4"><div><p>Todo en su lugar para cuando se necesite.</p></div></div></div>
-      </div>
-      <div class="reveal"><a class="btn btn--verde" href="#contacto" data-interes="Legal"><span>Quiero que mi patrimonio quede en orden</span></a>
-      <p class="nota">Los alcances se confirman en la primera conversación.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8.9 BIENES RAÍCES -->
-<section class="inm" id="inmuebles" aria-labelledby="t-inm">
-  <div class="container">
-    <div class="inm__cab">
-      <div>
-        <p class="eyebrow reveal">Bienes raíces</p>
-        <h2 class="h2 reveal" id="t-inm">Tu casa también es <em>patrimonio</em>.</h2>
-      </div>
-      <div class="reveal">
-        <p class="lead">Un inmueble es de lo más valioso que una familia construye. Hablemos de cómo cuidarlo junto con tu seguro y tu planeación.</p>
-        <a class="btn btn--verde" href="#contacto" data-interes="Inmueble"><span>Quiero hablar de mi inmueble</span></a>
-        <p class="nota">Alcance por confirmar en la primera conversación.</p>
-      </div>
-    </div>
-    <div class="inm__card" id="inm-card">
-      <img id="inm-img" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1600&q=70" alt="Casa moderna iluminada al anochecer con jardín" style="object-position:50% 55%" width="1600" height="1067" loading="lazy" decoding="async">
-      <div class="inm__velo"></div>
-      <button type="button" class="hs" style="--x:30%;--y:32%" aria-expanded="false" aria-label="Ventanas: protege la inversión de tu vida"><i></i><span class="hs__tip">Protege la inversión de tu vida</span></button>
-      <button type="button" class="hs" style="--x:53%;--y:68%" aria-expanded="false" aria-label="Puerta: ordena sus documentos"><i></i><span class="hs__tip">Ordena sus documentos</span></button>
-      <button type="button" class="hs" style="--x:22%;--y:88%" aria-expanded="false" aria-label="Jardín: vincúlalo con tu plan de protección"><i></i><span class="hs__tip">Vincúlalo con tu plan de protección</span></button>
-      <div class="casa-mini" id="casa-mini"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=70" alt="Casa en miniatura con llaves sobre una mesa" width="1000" height="667" loading="lazy" decoding="async"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8.10 ENRIQUE -->
-<section class="enr" id="enrique" aria-labelledby="t-enr">
-  <div class="container enr__grid">
-    <!-- Reemplazar por retrato profesional de Enrique cuando el cliente lo entregue -->
-    <div class="arco reveal" aria-hidden="true">
-      <div class="arco__emb"><div class="emb"></div></div>
-      <span class="arco__ini">EO</span>
-    </div>
-    <div class="enr__txt">
-      <p class="eyebrow reveal">Quién está detrás</p>
-      <h2 class="h2 reveal" id="t-enr">Enrique Ortega Velasco</h2>
-      <p class="enr__cargo reveal">Licenciado en Derecho y Licenciado en Administración</p>
-      <p class="lead reveal">Agente de seguros con cédula otorgada por la Comisión Nacional de Seguros y Fianzas, ayuda a las familias mexicanas a proteger lo que ya tienen o a crear un legado para sus seres queridos.</p>
-      <div class="tl reveal" aria-label="Trayectoria">
-        <span class="tl__linea" aria-hidden="true"><i class="trazo"></i></span>
-        <div class="tl__it"><strong class="cont" data-to="2008">2008</strong><p>Obtiene su cédula de agente de seguros (CNSF)</p></div>
-        <div class="tl__it tl__it--fin"><strong class="cont" data-to="2023">2023</strong><p>Funda Xifra Consultores Patrimoniales</p></div>
-      </div>
-      <ul class="chips-info reveal">
-        <li>Intermediario de varias aseguradoras</li>
-        <li>Principalmente Seguros Monterrey New York Life</li>
-      </ul>
-      <div class="reveal"><a class="btn btn--verde" href="#contacto"><span>Quiero platicar con Enrique</span></a></div>
-    </div>
-  </div>
-</section>
-
 <!-- 8.11 FAQ -->
 <section class="faq" id="preguntas" aria-labelledby="t-faq">
   <div class="container faq__in">
@@ -462,6 +510,24 @@
       <details><summary>¿Debo tener todo claro para escribir?<i aria-hidden="true"></i></summary><div class="faq__r"><p>No: basta con contarnos qué quieres cuidar.</p></div></details>
       <details><summary>¿Puedo ahorrar para la universidad de mis hijos?<i aria-hidden="true"></i></summary><div class="faq__r"><p>Sí, hay planes de ahorro pensados para ello.</p></div></details>
       <details><summary>¿Qué pasa después de escribir por WhatsApp?<i aria-hidden="true"></i></summary><div class="faq__r"><p>Te contestamos para entender tu situación y proponerte opciones.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ÚNETE A NUESTRO EQUIPO DE TRABAJO -->
+<section class="equipo" id="equipo" aria-labelledby="t-equipo">
+  <div class="container equipo__in">
+    <div class="equipo__txt">
+      <p class="eyebrow reveal">Trabaja con nosotros</p>
+      <h2 class="h2 reveal" id="t-equipo">Únete a nuestro <em>equipo de trabajo</em></h2>
+      <p class="lead reveal">¿Te interesa el mundo de los seguros y quieres crecer en una agencia multiramo y multimarca? Cuéntanos de ti y platicamos.</p>
+    </div>
+    <div class="equipo__card reveal">
+      <svg class="equipo__hoja" aria-hidden="true"><use href="#hoja"/></svg>
+      <h3>Escríbenos y cuéntanos de ti</h3>
+      <p>Te respondemos por WhatsApp para conocerte y platicar cómo podrías sumarte.</p>
+      <a class="btn btn--verde" href="#contacto" data-wa="Hola Enrique, vi su página y me interesa unirme a su equipo de trabajo"><span>Quiero unirme al equipo</span></a>
+      <p class="nota">También puedes llamarnos al <a href="tel:+529512090708">+52 951 209 0708</a>.</p>
     </div>
   </div>
 </section>
@@ -492,9 +558,11 @@
           <label><input type="checkbox" name="interes" value="Universidad"><span>Universidad</span></label>
           <label><input type="checkbox" name="interes" value="Mujer"><span>Mujer</span></label>
           <label><input type="checkbox" name="interes" value="Retiro"><span>Retiro</span></label>
+          <label><input type="checkbox" name="interes" value="Inversiones"><span>Inversiones</span></label>
           <label><input type="checkbox" name="interes" value="Gastos médicos"><span>Gastos médicos</span></label>
-          <label><input type="checkbox" name="interes" value="Legal"><span>Legal</span></label>
-          <label><input type="checkbox" name="interes" value="Inmueble"><span>Inmueble</span></label>
+          <label><input type="checkbox" name="interes" value="Seguro de grupo"><span>Seguro de grupo</span></label>
+          <label><input type="checkbox" name="interes" value="Hogar"><span>Hogar</span></label>
+          <label><input type="checkbox" name="interes" value="Auto"><span>Auto</span></label>
         </div>
       </fieldset>
       <div class="campo">
@@ -516,7 +584,7 @@
     <div class="pie__fila">
       <div class="pie__marca"><div class="emb pie__emb" aria-hidden="true"></div><p>Xifra Consultores<br>Patrimoniales</p></div>
       <nav class="pie__nav" aria-label="Pie de página">
-        <a href="#proteccion">Protección</a><a href="#metodo">Método</a><a href="#legal">Legal</a><a href="#inmuebles">Inmuebles</a><a href="#enrique">Enrique</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+        <a href="#inicio">Inicio</a><a href="#quienes-somos">¿Quiénes somos?</a><a href="#proteccion">Seguros</a><a href="#metodo">Método</a><a href="#preguntas">Preguntas</a><a href="#equipo">Únete a nuestro equipo</a><a href="#contacto">Contáctanos</a>
       </nav>
       <p class="pie__tel"><a href="tel:+529512090708">+52 951 209 0708</a></p>
     </div>
